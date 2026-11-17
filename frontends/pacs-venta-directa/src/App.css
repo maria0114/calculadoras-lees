@@ -1,0 +1,6925 @@
+/* =========================================================
+   CALCULADORA PACS
+   ESTILO LEES MEDIC
+   -----------------------------------------------------
+   Este archivo es ahora la ÚNICA fuente de verdad para
+   las variables de color (--azul, --azul-noche, --verde,
+   --gris, etc.). index.css ya no define su propio :root,
+   así que si el equipo de marca cambia un color, solo
+   hay que tocarlo aquí.
+========================================================= */
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+
+  /* -------------------------------------------------------
+     COLORES PRINCIPALES
+  ------------------------------------------------------- */
+
+  --azul: #6EC1E4;
+  --azul-dark: #4FA9CF;
+  --azul-light: #EAF7FC;
+
+  --azul-noche: #1C1F2C;
+  --azul-noche-2: #252A3A;
+  --azul-noche-3: #30384D;
+
+  /* -------------------------------------------------------
+     COLORES ELEMENTOR
+  ------------------------------------------------------- */
+
+  --gris: #54595F;
+  --gris-light: #7A8086;
+  --gris-suave: #929BA2;
+
+  --verde: #61CE70;
+  --verde-dark: #43B853;
+  --verde-light: #ECFAEE;
+
+  --amarillo: #F7DD05;
+  --amarillo-light: #FFFBE0;
+
+  /* -------------------------------------------------------
+     SUPERFICIES
+  ------------------------------------------------------- */
+
+  --blanco: #FFFFFF;
+
+  --fondo: #F4F8FA;
+  --fondo-2: #EDF4F7;
+
+  --gris-bg: #F7FAFB;
+
+  --borde: #DDE7EC;
+  --borde-light: #E8EEF1;
+
+  /* -------------------------------------------------------
+     SOMBRAS
+  ------------------------------------------------------- */
+
+  --sombra-suave:
+    0 5px 18px rgba(28, 31, 44, 0.055);
+
+  --sombra-card:
+    0 8px 25px rgba(28, 31, 44, 0.075);
+
+  --sombra-media:
+    0 12px 35px rgba(28, 31, 44, 0.10);
+
+  --sombra-fuerte:
+    0 18px 45px rgba(28, 31, 44, 0.14);
+}
+
+
+/* =========================================================
+   CALCULADORA
+========================================================= */
+
+.calculadora {
+  width: 100%;
+  max-width: 1250px;
+
+  margin: 0 auto;
+  padding: 35px 25px 60px;
+
+  background: transparent;
+
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   TIPOGRAFÍA
+========================================================= */
+
+.calculadora h1,
+.calculadora h2,
+.calculadora h3,
+.calculadora strong,
+.calculadora button {
+
+  font-family:
+    "Libre Franklin",
+    sans-serif;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.calculadora-header {
+
+  position: relative;
+
+  margin-bottom: 30px;
+
+  padding:
+    34px
+    38px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1C1F2C 0%,
+      #252A3A 55%,
+      #30384D 100%
+    );
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 14px 38px rgba(28, 31, 44, 0.17);
+}
+
+
+/* ---------------------------------------------------------
+   línea lateral
+--------------------------------------------------------- */
+
+.calculadora-header::before {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 5px;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #6EC1E4,
+      #61CE70
+    );
+}
+
+
+/* ---------------------------------------------------------
+   círculo decorativo
+--------------------------------------------------------- */
+
+.calculadora-header::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  right: -90px;
+  top: -110px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(110, 193, 228, 0.18),
+      rgba(110, 193, 228, 0)
+    );
+
+  border-radius: 50%;
+}
+
+
+/* ---------------------------------------------------------
+   título
+--------------------------------------------------------- */
+
+.calculadora-header h1 {
+
+  position: relative;
+  z-index: 2;
+
+  margin: 0 0 9px;
+
+  color: #FFFFFF;
+
+  font-size: 30px;
+  font-weight: 800;
+
+  line-height: 1.15;
+
+  letter-spacing: -0.6px;
+}
+
+
+/* ---------------------------------------------------------
+   descripción
+--------------------------------------------------------- */
+
+.calculadora-header p {
+
+  position: relative;
+  z-index: 2;
+
+  max-width: 700px;
+
+  margin: 0;
+
+  color: #C7D2DA;
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   CONTENIDO PRINCIPAL
+========================================================= */
+
+.contenido-calculadora {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    370px;
+
+  align-items: start;
+
+  gap: 28px;
+}
+
+
+/* =========================================================
+   COLUMNA MODALIDADES
+========================================================= */
+
+.modalidades {
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   SECCIONES
+========================================================= */
+
+.seccion {
+
+  margin-bottom: 22px;
+
+  padding: 26px;
+
+  background:
+    #FFFFFF;
+
+  border:
+    1px solid var(--borde);
+
+  border-radius: 17px;
+
+  box-shadow:
+    var(--sombra-suave);
+
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.seccion:hover {
+
+  box-shadow:
+    var(--sombra-card);
+}
+
+
+/* =========================================================
+   TÍTULO SECCIÓN
+========================================================= */
+
+.seccion h2 {
+
+  margin:
+    0 0 7px;
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    19px;
+
+  font-weight:
+    750;
+
+  letter-spacing:
+    -0.25px;
+}
+
+
+/* =========================================================
+   DESCRIPCIÓN
+========================================================= */
+
+.descripcion {
+
+  margin:
+    0 0 20px;
+
+  color:
+    var(--gris-light);
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size:
+    13px;
+
+  line-height:
+    1.6;
+}
+
+
+.descripcion strong {
+
+  color:
+    var(--azul-noche);
+
+  font-weight:
+    600;
+}
+
+
+/* =========================================================
+   INDICADOR MÍNIMO
+========================================================= */
+
+.indicador-minimo {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    20px;
+
+  margin-bottom:
+    20px;
+
+  padding:
+    15px 18px;
+
+  border-radius:
+    12px;
+
+  transition:
+    0.25s ease;
+}
+
+
+/* ---------------------------------------------------------
+   PENDIENTE
+--------------------------------------------------------- */
+
+.indicador-minimo.pendiente {
+
+  background:
+    linear-gradient(
+      135deg,
+      #FFFBE0,
+      #FFF9D5
+    );
+
+  border:
+    1px solid #EFE4A1;
+
+  box-shadow:
+    0 3px 10px rgba(247, 221, 5, 0.08);
+}
+
+
+/* ---------------------------------------------------------
+   CUMPLIDO
+--------------------------------------------------------- */
+
+.indicador-minimo.cumplido {
+
+  background:
+    linear-gradient(
+      135deg,
+      #ECFAEE,
+      #E5F7E9
+    );
+
+  border:
+    1px solid #CBE9D0;
+
+  box-shadow:
+    0 3px 10px rgba(97, 206, 112, 0.08);
+}
+
+
+/* =========================================================
+   TEXTO INDICADOR
+========================================================= */
+
+.indicador-texto {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    4px;
+}
+
+
+.indicador-texto span {
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    10px;
+}
+
+
+.indicador-texto strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    15px;
+
+  font-weight:
+    750;
+}
+
+
+/* =========================================================
+   MENSAJES
+========================================================= */
+
+.mensaje-pendiente,
+.mensaje-exito {
+
+  font-size:
+    11px;
+
+  font-weight:
+    650;
+
+  text-align:
+    right;
+}
+
+
+.mensaje-pendiente {
+
+  color:
+    #8A7900;
+}
+
+
+.mensaje-exito {
+
+  color:
+    var(--verde-dark);
+}
+
+
+/* =========================================================
+   LISTA MODALIDADES
+========================================================= */
+
+.lista-modalidades {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    14px;
+}
+
+
+/* =========================================================
+   TARJETA MODALIDAD
+========================================================= */
+
+.tarjeta-modalidad {
+
+  position:
+    relative;
+
+  padding:
+    20px;
+
+  background:
+    #FFFFFF;
+
+  border:
+    1px solid #E0E8EC;
+
+  border-radius:
+    14px;
+
+  box-shadow:
+    0 2px 7px rgba(28, 31, 44, 0.025);
+
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+
+.tarjeta-modalidad:hover {
+
+  transform:
+    translateY(-2px);
+
+  border-color:
+    #C7DFE9;
+
+  box-shadow:
+    0 9px 24px rgba(28, 31, 44, 0.075);
+}
+
+
+/* =========================================================
+   MODALIDAD AGREGADA
+========================================================= */
+
+.tarjeta-modalidad.agregada {
+
+  background:
+    linear-gradient(
+      180deg,
+      #FFFFFF 0%,
+      #F6FCFE 100%
+    );
+
+  border-color:
+    var(--azul);
+
+  box-shadow:
+    0 6px 22px rgba(110, 193, 228, 0.13);
+}
+
+
+/* =========================================================
+   INFORMACIÓN MODALIDAD
+========================================================= */
+
+.modalidad-info {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    20px;
+
+  margin-bottom:
+    20px;
+}
+
+
+.modalidad-info > div {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    12px;
+}
+
+
+/* =========================================================
+   CÓDIGO MODALIDAD
+========================================================= */
+
+.codigo-modalidad {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  width:
+    42px;
+
+  height:
+    34px;
+
+  flex-shrink:
+    0;
+
+  background:
+    var(--azul-light);
+
+  border:
+    1px solid #CDEAF6;
+
+  border-radius:
+    8px;
+
+  color:
+    #398DB1;
+
+  font-family:
+    "Libre Franklin",
+    sans-serif;
+
+  font-size:
+    10px;
+
+  font-weight:
+    800;
+}
+
+
+/* =========================================================
+   NOMBRE MODALIDAD
+========================================================= */
+
+.modalidad-info h3 {
+
+  margin:
+    0;
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    14px;
+
+  font-weight:
+    700;
+}
+
+
+/* =========================================================
+   PRECIO
+========================================================= */
+
+.precio {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    14px;
+
+  font-weight:
+    750;
+
+  white-space:
+    nowrap;
+}
+
+
+.precio span {
+
+  color:
+    var(--gris-light);
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size:
+    10px;
+
+  font-weight:
+    400;
+}
+
+
+/* =========================================================
+   CONTROL CANTIDAD
+========================================================= */
+
+.control-cantidad {
+
+  padding:
+    15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F8FAFB,
+      #F3F7F9
+    );
+
+  border:
+    1px solid #E3EAEE;
+
+  border-radius:
+    11px;
+}
+
+
+/* =========================================================
+   HEADER CANTIDAD
+========================================================= */
+
+.cantidad-header {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  margin-bottom:
+    13px;
+}
+
+
+.cantidad-header label {
+
+  color:
+    var(--gris);
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size:
+    11px;
+}
+
+
+.cantidad-header strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    16px;
+
+  font-weight:
+    800;
+}
+
+
+/* =========================================================
+   SLIDER
+========================================================= */
+
+.slider {
+  width: 100%;
+  height: 6px;
+
+  margin: 4px 0 5px;
+
+  appearance: none;
+
+  background: #1C1F2C;
+
+  border-radius: 10px;
+
+  outline: none;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   SLIDER CHROME
+========================================================= */
+.slider::-webkit-slider-thumb {
+  appearance: none;
+
+  width: 18px;
+  height: 18px;
+
+  background: #FFFFFF;
+
+  border: 4px solid #123B66;
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 2px 7px rgba(0, 0, 0, 0.25);
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+
+  border-color: #6EC1E4;
+}
+
+
+/* =========================================================
+   SLIDER FIREFOX
+========================================================= */
+.slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+
+  background: #FFFFFF;
+
+  border: 4px solid #123B66;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+}
+
+/* =========================================================
+   VALORES SLIDER
+========================================================= */
+
+.slider-valores {
+
+  display:
+    flex;
+
+  justify-content:
+    space-between;
+
+  margin-top:
+    6px;
+
+  color:
+    #98A2A9;
+
+  font-size:
+    9px;
+}
+/* ======================================================
+   CÍRCULO DEL SLIDER
+====================================================== */
+
+.calculadora .slider::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+
+  margin-top: -7px;
+
+  border: 3px solid #ffffff;
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.25);
+
+  cursor: pointer;
+
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.calculadora .slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+
+  border: 3px solid #ffffff;
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.25);
+
+  cursor: pointer;
+}
+
+/* ======================================================
+   COLOR DEL CÍRCULO SEGÚN TRAMO
+====================================================== */
+
+/* 200 - 499 */
+
+.calculadora .slider.tramo-1::-webkit-slider-thumb {
+  background: #6EC1E4;
+}
+
+.calculadora .slider.tramo-1::-moz-range-thumb {
+  background: #6EC1E4;
+}
+
+
+/* 500 - 999 */
+
+.calculadora .slider.tramo-2::-webkit-slider-thumb {
+  background: #2856E8;
+}
+
+.calculadora .slider.tramo-2::-moz-range-thumb {
+  background: #2856E8;
+}
+
+
+/* 1000 - 2499 */
+
+.calculadora .slider.tramo-3::-webkit-slider-thumb {
+  background: #61CE70;
+}
+
+.calculadora .slider.tramo-3::-moz-range-thumb {
+  background: #61CE70;
+}
+
+
+/* 2500 - 5000 */
+
+.calculadora .slider.tramo-4::-webkit-slider-thumb {
+  background: #F7DD05;
+}
+
+.calculadora .slider.tramo-4::-moz-range-thumb {
+  background: #F7DD05;
+}
+
+/* =========================================================
+   INPUT CANTIDAD
+========================================================= */
+
+.input-cantidad-contenedor {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    15px;
+
+  margin-top:
+    14px;
+}
+
+
+.input-cantidad-contenedor label {
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    10px;
+}
+
+
+.input-cantidad {
+
+  width:
+    110px;
+
+  padding:
+    8px 10px;
+
+  background:
+    #FFFFFF;
+
+  border:
+    1px solid #D6E0E5;
+
+  border-radius:
+    7px;
+
+  color:
+    var(--azul-noche);
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size:
+    12px;
+
+  text-align:
+    right;
+
+  outline:
+    none;
+
+  transition:
+    0.2s ease;
+}
+
+
+.input-cantidad:focus {
+
+  border-color:
+    var(--azul);
+
+  box-shadow:
+    0 0 0 3px rgba(110, 193, 228, 0.16);
+}
+
+
+/* =========================================================
+   BOTÓN AÑADIR AL PLAN
+========================================================= */
+
+.boton-plan {
+
+  width:
+    100%;
+
+  margin-top:
+    14px;
+
+  padding:
+    11px 15px;
+
+  background:
+    #123B66;
+
+  border:
+    1px solid #CBE7F2;
+
+  border-radius:
+    8px;
+
+  color:
+     #FFFFFF;
+
+  font-family:
+    "Libre Franklin",
+    sans-serif;
+
+  font-size:
+    11px;
+
+  font-weight:
+    700;
+
+  cursor:
+    pointer;
+
+  transition:
+    all 0.22s ease;
+}
+
+
+.boton-plan:hover {
+
+  background:
+    var(--azul);
+
+  border-color:
+    var(--azul);
+
+  color:
+    #FFFFFF;
+
+  transform:
+    translateY(-1px);
+
+  box-shadow:
+    0 5px 13px rgba(110, 193, 228, 0.22);
+}
+
+
+/* =========================================================
+   BOTÓN AGREGADO
+========================================================= */
+
+.boton-plan.agregado {
+
+  background:
+    var(--verde-light);
+
+  border-color:
+    #C5E9CA;
+
+  color:
+    #3E9C4B;
+}
+
+
+.boton-plan.agregado:hover {
+
+  background:
+    var(--verde);
+
+  border-color:
+    var(--verde);
+
+  color:
+    #FFFFFF;
+
+  box-shadow:
+    0 5px 13px rgba(97, 206, 112, 0.22);
+}
+
+
+/* =========================================================
+   SUBTOTAL
+========================================================= */
+
+.subtotal-modalidad {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    15px;
+
+  margin-top:
+    12px;
+
+  padding-top:
+    12px;
+
+  border-top:
+    1px dashed #DCE4E9;
+}
+
+
+.subtotal-modalidad span {
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    10px;
+}
+
+
+.subtotal-modalidad strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    13px;
+
+  font-weight:
+    750;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   SERVIDOR
+========================================================= */
+
+.servidor-seccion {
+
+  margin-bottom:
+    22px;
+}
+
+
+.checkbox-servidor {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    14px;
+
+  padding:
+    15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F8FAFB,
+      #F2F6F8
+    );
+
+  border:
+    1px solid #E0E7EB;
+
+  border-radius:
+    10px;
+
+  cursor:
+    pointer;
+
+  transition:
+    0.22s ease;
+}
+
+
+.checkbox-servidor:hover {
+
+  border-color:
+    var(--azul);
+
+  background:
+    var(--azul-light);
+
+  box-shadow:
+    0 4px 12px rgba(110, 193, 228, 0.08);
+}
+
+
+.checkbox-servidor input {
+
+  width:
+    19px;
+
+  height:
+    19px;
+
+  accent-color:
+    var(--azul);
+
+  cursor:
+    pointer;
+}
+
+
+.servidor-texto {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    4px;
+}
+
+
+.servidor-texto strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    13px;
+}
+
+
+.servidor-texto small {
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    10px;
+}
+
+
+/* =========================================================
+   INSTALACIÓN
+========================================================= */
+
+.instalacion-info {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    20px;
+
+  padding:
+    15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F8FAFB,
+      #F2F6F8
+    );
+
+  border:
+    1px solid #E1E7EB;
+
+  border-radius:
+    10px;
+}
+
+
+.instalacion-info div {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    4px;
+}
+
+
+.instalacion-info strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    12px;
+}
+
+
+.instalacion-info p {
+
+  margin:
+    0;
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    10px;
+}
+
+
+.instalacion-info > strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    16px;
+
+  font-weight:
+    800;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   PANEL TU COTIZACIÓN
+========================================================= */
+
+.resumen {
+
+  position:
+    sticky;
+
+  top:
+    25px;
+
+  overflow:
+    hidden;
+
+  padding:
+    0;
+
+  background:
+    #FFFFFF;
+
+  border:
+    1px solid #D8E4E9;
+
+  border-radius:
+    18px;
+
+  box-shadow:
+    0 14px 38px rgba(28, 31, 44, 0.12);
+}
+
+
+/* =========================================================
+   HEADER RESUMEN
+========================================================= */
+
+.resumen h2 {
+
+  margin:
+    0;
+
+  padding:
+    20px 22px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1C1F2C 0%,
+      #30384D 100%
+    );
+
+  color:
+    #FFFFFF;
+
+  font-size:
+    18px;
+
+  font-weight:
+    750;
+
+  letter-spacing:
+    -0.2px;
+}
+
+
+/* =========================================================
+   RESULTADO PRINCIPAL
+========================================================= */
+
+.resultado-principal {
+
+  position:
+    relative;
+
+  margin:
+    18px;
+
+  padding:
+    22px;
+
+  overflow:
+    hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F0FAFD 0%,
+      #E3F4FA 100%
+    );
+
+  border:
+    1px solid #CEE9F3;
+
+  border-radius:
+    14px;
+
+  text-align:
+    center;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+
+/* =========================================================
+   DECORACIÓN RESULTADO
+========================================================= */
+
+.resultado-principal::after {
+
+  content:
+    "";
+
+  position:
+    absolute;
+
+  width:
+    120px;
+
+  height:
+    120px;
+
+  right:
+    -48px;
+
+  top:
+    -50px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(110,193,228,0.20),
+      rgba(110,193,228,0)
+    );
+
+  border-radius:
+    50%;
+}
+
+
+/* =========================================================
+   ETIQUETA RESULTADO
+========================================================= */
+
+.resultado-principal span {
+
+  position:
+    relative;
+
+  z-index:
+    1;
+
+  display:
+    block;
+
+  margin-bottom:
+    5px;
+
+  color:
+    #718895;
+
+  font-size:
+    11px;
+}
+
+
+/* =========================================================
+   PRECIO RESULTADO
+========================================================= */
+
+.resultado-principal strong {
+
+  position:
+    relative;
+
+  z-index:
+    1;
+
+  display:
+    block;
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    35px;
+
+  font-weight:
+    800;
+
+  line-height:
+    1.1;
+
+  letter-spacing:
+    -1px;
+}
+
+
+/* =========================================================
+   TEXTO RESULTADO
+========================================================= */
+
+.resultado-principal small {
+
+  position:
+    relative;
+
+  z-index:
+    1;
+
+  display:
+    block;
+
+  margin-top:
+    5px;
+
+  color:
+    #7D96A2;
+
+  font-size:
+    10px;
+}
+
+
+/* =========================================================
+   ESTADO MÍNIMO
+========================================================= */
+
+.estado-minimo {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    10px;
+
+  margin:
+    0 18px 16px;
+
+  padding:
+    11px 12px;
+
+  border-radius:
+    9px;
+}
+
+
+.estado-minimo span {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  flex-shrink:
+    0;
+
+  width:
+    24px;
+
+  height:
+    24px;
+
+  border-radius:
+    50%;
+
+  font-size:
+    12px;
+
+  font-weight:
+    800;
+}
+
+
+.estado-minimo p {
+
+  margin:
+    0;
+
+  font-size:
+    10.5px;
+
+  line-height:
+    1.4;
+}
+
+
+/* =========================================================
+   ESTADO OK
+========================================================= */
+
+.estado-ok {
+
+  background:
+    var(--verde-light);
+
+  border:
+    1px solid #D0EBD4;
+}
+
+
+.estado-ok span {
+
+  background:
+    var(--verde);
+
+  color:
+    #FFFFFF;
+
+  box-shadow:
+    0 2px 6px rgba(97, 206, 112, 0.25);
+}
+
+
+.estado-ok p {
+
+  color:
+    #398447;
+}
+
+
+/* =========================================================
+   ESTADO ERROR
+========================================================= */
+
+.estado-error {
+
+  background:
+    var(--amarillo-light);
+
+  border:
+    1px solid #EFE4A1;
+}
+
+
+.estado-error span {
+
+  background:
+    var(--amarillo);
+
+  color:
+    var(--azul-noche);
+}
+
+
+.estado-error p {
+
+  color:
+    #827400;
+}
+
+
+/* =========================================================
+   BLOQUES RESUMEN
+========================================================= */
+
+.resumen-bloque {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    1fr auto;
+
+  align-items:
+    center;
+
+  margin:
+    0 18px;
+
+  padding:
+    14px 2px;
+
+  border-top:
+    1px solid #EDF1F3;
+}
+
+
+.resumen-bloque > span {
+
+  color:
+    var(--gris);
+
+  font-size:
+    12px;
+
+  font-weight:
+    500;
+}
+
+
+.resumen-bloque > strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    15px;
+
+  font-weight:
+    750;
+}
+
+
+.resumen-bloque small {
+
+  grid-column:
+    1 / -1;
+
+  margin-top:
+    3px;
+
+  color:
+    #929BA2;
+
+  font-size:
+    9.5px;
+}
+
+
+/* =========================================================
+   TOTAL RESUMEN
+========================================================= */
+
+.resumen .total {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    15px;
+
+  margin:
+    16px 18px 18px;
+
+  padding:
+    17px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1C1F2C 0%,
+      #30384D 100%
+    );
+
+  border-radius:
+    11px;
+
+  box-shadow:
+    0 7px 18px rgba(28, 31, 44, 0.16);
+}
+
+
+.resumen .total span {
+
+  color:
+    #FFFFFF;
+
+  font-size:
+    12px;
+
+  font-weight:
+    650;
+}
+
+
+.resumen .total strong {
+
+  color:
+    var(--azul);
+
+  font-size:
+    21px;
+
+  font-weight:
+    800;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   BOTÓN VER DETALLES
+========================================================= */
+
+.boton-detalles {
+
+  width:
+    calc(100% - 36px);
+
+  margin:
+    0 18px 18px;
+
+  padding:
+    13px 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #123B66,
+      #1C1F2C
+    );
+
+  border:
+    none;
+
+  border-radius:
+    9px;
+
+  color:
+    #FFFFFF;
+
+  font-family:
+    "Libre Franklin",
+    sans-serif;
+
+  font-size:
+    11px;
+
+  font-weight:
+    700;
+
+  cursor:
+    pointer;
+
+  box-shadow:
+    0 5px 15px rgba(110, 193, 228, 0.24);
+
+  transition:
+    all 0.25s ease;
+}
+
+
+.boton-detalles:hover {
+
+  transform:
+    translateY(-2px);
+
+  background:
+    linear-gradient(
+      135deg,
+      #75C8E8 0%,
+      #4FA9CF 100%
+    );
+
+  box-shadow:
+    0 8px 22px rgba(110, 193, 228, 0.32);
+}
+
+
+/* =========================================================
+   DETALLE COMPLETO
+========================================================= */
+
+.detalle-cotizacion {
+
+  width:
+    100%;
+
+  max-width:
+    1200px;
+
+  margin:
+    45px auto 0;
+
+  scroll-margin-top:
+    25px;
+}
+
+
+/* =========================================================
+   HEADER DETALLE
+========================================================= */
+
+.detalle-header {
+
+  position:
+    relative;
+
+  margin-bottom:
+    20px;
+
+  padding-left:
+    15px;
+}
+
+
+/* =========================================================
+   LÍNEA DETALLE
+========================================================= */
+
+.detalle-header::before {
+
+  content:
+    "";
+
+  position:
+    absolute;
+
+  left:
+    0;
+
+  top:
+    2px;
+
+  width:
+    4px;
+
+  height:
+    54px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      var(--azul),
+      var(--verde)
+    );
+
+  border-radius:
+    5px;
+}
+
+
+/* =========================================================
+   ETIQUETA DETALLE
+========================================================= */
+
+.detalle-etiqueta {
+
+  display:
+    block;
+
+  margin-bottom:
+    5px;
+
+  color:
+    var(--azul-dark);
+
+  font-size:
+    10px;
+
+  font-weight:
+    800;
+
+  letter-spacing:
+    1.4px;
+}
+
+
+/* =========================================================
+   TÍTULO DETALLE
+========================================================= */
+
+.detalle-header h2 {
+
+  margin:
+    0;
+
+  color:
+   #FFFFFF;
+
+  font-size:
+    24px;
+
+  font-weight:
+    800;
+}
+
+
+/* =========================================================
+   TEXTO DETALLE
+========================================================= */
+
+.detalle-header p {
+
+  margin:
+    6px 0 0;
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    12px;
+}
+
+
+/* =========================================================
+   TARJETAS DETALLE
+========================================================= */
+
+.detalle-card {
+
+  margin-bottom:
+    18px;
+
+  padding:
+    0;
+
+  overflow:
+    hidden;
+
+  background:
+    #FFFFFF;
+
+  border:
+    1px solid #DDE5E9;
+
+  border-radius:
+    14px;
+
+  box-shadow:
+    var(--sombra-suave);
+
+  transition:
+    box-shadow 0.25s ease;
+}
+
+
+.detalle-card:hover {
+
+  box-shadow:
+    var(--sombra-card);
+}
+
+
+/* =========================================================
+   TÍTULO TARJETA DETALLE
+========================================================= */
+
+.detalle-card h3 {
+
+  margin:
+    0;
+
+  padding:
+    15px 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F8FAFB,
+      #F2F6F8
+    );
+
+  border-bottom:
+    1px solid #E4EBEE;
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    13px;
+
+  font-weight:
+    750;
+}
+
+
+/* =========================================================
+   MODALIDADES DETALLE
+========================================================= */
+
+.detalle-modalidades {
+
+  padding:
+    4px 20px;
+}
+
+
+.detalle-modalidad {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    20px;
+
+  padding:
+    15px 0;
+
+  border-bottom:
+    1px solid #EDF1F3;
+}
+
+
+.detalle-modalidad:last-child {
+
+  border-bottom:
+    none;
+}
+
+
+/* =========================================================
+   NOMBRE MODALIDAD DETALLE
+========================================================= */
+
+.detalle-modalidad-nombre {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    12px;
+}
+
+
+.detalle-modalidad-nombre > span {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  width:
+    40px;
+
+  height:
+    32px;
+
+  background:
+    var(--azul-light);
+
+  border:
+    1px solid #D1EAF4;
+
+  border-radius:
+    7px;
+
+  color:
+    #398DB1;
+
+  font-size:
+    10px;
+
+  font-weight:
+    800;
+}
+
+
+.detalle-modalidad-nombre div {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    3px;
+}
+
+
+.detalle-modalidad-nombre strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    13px;
+}
+
+
+.detalle-modalidad-nombre small {
+
+  color:
+    #89959D;
+
+  font-size:
+    10px;
+}
+
+
+.detalle-modalidad > strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    14px;
+
+  font-weight:
+    750;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   SIN MODALIDADES
+========================================================= */
+
+.sin-modalidades {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    12px;
+
+  margin:
+    16px 20px;
+
+  padding:
+    15px;
+
+  background:
+    #F8FAFB;
+
+  border:
+    1px dashed #D4DEE3;
+
+  border-radius:
+    9px;
+}
+
+
+.sin-modalidades span {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  width:
+    27px;
+
+  height:
+    27px;
+
+  border-radius:
+    50%;
+
+  background:
+    var(--azul-light);
+
+  color:
+    var(--azul-dark);
+
+  font-size:
+    16px;
+}
+
+
+.sin-modalidades p {
+
+  margin:
+    0;
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    11px;
+}
+
+
+/* =========================================================
+   COSTOS
+========================================================= */
+
+.detalle-costo {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    20px;
+
+  margin:
+    0 20px;
+
+  padding:
+    14px 0;
+
+  border-bottom:
+    1px solid #EDF1F3;
+}
+
+
+.detalle-costo > div {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    3px;
+}
+
+
+.detalle-costo strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    12px;
+}
+
+
+.detalle-costo small {
+
+  color:
+    #89959D;
+
+  font-size:
+    10px;
+}
+
+
+.detalle-costo > strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    14px;
+
+  font-weight:
+    750;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   TOTAL OBLIGATORIO
+========================================================= */
+
+.detalle-obligatorio {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  margin:
+    14px 20px 18px;
+
+  padding:
+    13px 15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F3F8FA,
+      #EAF3F7
+    );
+
+  border:
+    1px solid #D8E6EC;
+
+  border-radius:
+    9px;
+}
+
+
+.detalle-obligatorio span {
+
+  color:
+    var(--gris);
+
+  font-size:
+    11px;
+
+  font-weight:
+    700;
+}
+
+
+.detalle-obligatorio strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    16px;
+
+  font-weight:
+    800;
+}
+
+
+/* =========================================================
+   TOTAL FINAL
+========================================================= */
+
+.detalle-total {
+
+  position:
+    relative;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    25px;
+
+  overflow:
+    hidden;
+
+  padding:
+    22px 24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1C1F2C 0%,
+      #252A3A 55%,
+      #30384D 100%
+    );
+
+  border-radius:
+    14px;
+
+  box-shadow:
+    0 10px 27px rgba(28, 31, 44, 0.18);
+}
+
+
+/* =========================================================
+   DECORACIÓN TOTAL
+========================================================= */
+
+.detalle-total::after {
+
+  content:
+    "";
+
+  position:
+    absolute;
+
+  right:
+    -50px;
+
+  top:
+    -60px;
+
+  width:
+    160px;
+
+  height:
+    160px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(110,193,228,0.14),
+      rgba(110,193,228,0)
+    );
+
+  border-radius:
+    50%;
+}
+
+
+/* =========================================================
+   INFORMACIÓN TOTAL
+========================================================= */
+
+.detalle-total div {
+
+  position:
+    relative;
+
+  z-index:
+    1;
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    4px;
+}
+
+
+.detalle-total span {
+
+  color:
+    #FFFFFF;
+
+  font-size:
+    14px;
+
+  font-weight:
+    650;
+}
+
+
+.detalle-total small {
+
+  color:
+    #AEBCC5;
+
+  font-size:
+    10px;
+}
+
+
+.detalle-total > strong {
+
+  position:
+    relative;
+
+  z-index:
+    1;
+
+  color:
+    var(--azul);
+
+  font-size:
+    25px;
+
+  font-weight:
+    800;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+  .contenido-calculadora {
+
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .resumen {
+
+    position:
+      relative;
+
+    top:
+      auto;
+
+    margin-top:
+      5px;
+  }
+
+
+  .detalle-cotizacion {
+
+    margin-top:
+      30px;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MÓVIL
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .calculadora {
+
+    padding:
+      20px
+      14px
+      45px;
+  }
+
+
+  /* -------------------------------------------------------
+     HEADER
+  ------------------------------------------------------- */
+
+  .calculadora-header {
+
+    padding:
+      26px
+      22px;
+
+    border-radius:
+      15px;
+  }
+
+
+  .calculadora-header h1 {
+
+    font-size:
+      25px;
+  }
+
+
+  .calculadora-header p {
+
+    font-size:
+      12px;
+  }
+
+
+  /* -------------------------------------------------------
+     SECCIONES
+  ------------------------------------------------------- */
+
+  .seccion {
+
+    padding:
+      18px;
+
+    border-radius:
+      13px;
+  }
+
+
+  .seccion h2 {
+
+    font-size:
+      17px;
+  }
+
+
+  /* -------------------------------------------------------
+     MÍNIMO
+  ------------------------------------------------------- */
+
+  .indicador-minimo {
+
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+    gap:
+      8px;
+  }
+
+
+  .mensaje-pendiente,
+  .mensaje-exito {
+
+    text-align:
+      left;
+  }
+
+
+  /* -------------------------------------------------------
+     TARJETA MODALIDAD
+  ------------------------------------------------------- */
+
+  .tarjeta-modalidad {
+
+    padding:
+      16px;
+  }
+
+
+  .modalidad-info {
+
+    align-items:
+      flex-start;
+  }
+
+
+  .modalidad-info > div {
+
+    align-items:
+      flex-start;
+  }
+
+
+  .precio {
+
+    font-size:
+      12px;
+  }
+
+
+  .precio span {
+
+    display:
+      none;
+  }
+
+
+  /* -------------------------------------------------------
+     INPUT
+  ------------------------------------------------------- */
+
+  .input-cantidad-contenedor {
+
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+  }
+
+
+  .input-cantidad {
+
+    width:
+      100%;
+  }
+
+
+  /* -------------------------------------------------------
+     RESUMEN
+  ------------------------------------------------------- */
+
+  .resumen {
+
+    border-radius:
+      14px;
+  }
+
+
+  .resumen h2 {
+
+    padding:
+      17px 18px;
+
+    font-size:
+      16px;
+  }
+
+
+  .resultado-principal {
+
+    margin:
+      15px;
+
+    padding:
+      18px;
+  }
+
+
+  .resultado-principal strong {
+
+    font-size:
+      30px;
+  }
+
+
+  .estado-minimo {
+
+    margin:
+      0 15px 14px;
+  }
+
+
+  .resumen-bloque {
+
+    margin:
+      0 15px;
+  }
+
+
+  .resumen .total {
+
+    margin:
+      14px 15px 15px;
+
+    padding:
+      14px;
+  }
+
+
+  .resumen .boton-detalles {
+
+    width:
+      calc(100% - 30px);
+
+    margin:
+      0 15px 15px;
+  }
+
+
+  /* -------------------------------------------------------
+     DETALLE
+  ------------------------------------------------------- */
+
+  .detalle-cotizacion {
+
+    margin-top:
+      25px;
+  }
+
+
+  .detalle-header h2 {
+
+    font-size:
+      21px;
+  }
+
+
+  .detalle-card h3 {
+
+    padding:
+      14px 16px;
+  }
+
+
+  .detalle-modalidades {
+
+    padding:
+      3px 16px;
+  }
+
+
+  .detalle-modalidad {
+
+    align-items:
+      flex-start;
+
+    padding:
+      13px 0;
+  }
+
+
+  .detalle-modalidad-nombre {
+
+    align-items:
+      flex-start;
+  }
+
+
+  .detalle-costo {
+
+    align-items:
+      flex-start;
+
+    margin:
+      0 16px;
+  }
+
+
+  .detalle-obligatorio {
+
+    margin:
+      13px 16px 16px;
+  }
+
+
+  .detalle-total {
+
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+    padding:
+      20px;
+  }
+
+
+  .detalle-total > strong {
+
+    font-size:
+      23px;
+  }
+
+}
+
+
+/* =========================================================
+   CHECKBOX DE MODALIDAD
+   (nuevo: reemplaza al botón "Añadir al plan")
+========================================================= */
+
+.checkbox-modalidad {
+
+  width:
+    19px;
+
+  height:
+    19px;
+
+  accent-color:
+    var(--azul);
+
+  cursor:
+    pointer;
+}
+
+
+.modalidad-info > div {
+
+  gap:
+    10px;
+}
+
+
+/* =========================================================
+   BADGE DE TRAMO DE DESCUENTO
+========================================================= */
+
+
+/* Contenedor que transmite el color del tramo */
+
+.contenedor-tramo {
+  border-radius: 10px;
+}
+
+/* Recuadro del tramo */
+
+.badge-tramo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.badge-tramo-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.badge-tramo-nivel {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge-tramo-puntos {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge-tramo-puntos i {
+  display: block;
+  width: 18px;
+  height: 5px;
+  border-radius: 4px;
+  background: #d1d5db;
+}
+
+.badge-tramo-puntos i.lleno {
+  background: currentColor;
+}
+
+.badge-tramo-rango {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.badge-tramo-precio {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+/* Colores de los cuatro tramos */
+
+.tramo-0 {
+  color: #64748b;
+}
+
+.tramo-1 {
+  color: #0d9488;
+}
+
+.tramo-2 {
+  color: #2563eb;
+}
+
+.tramo-3 {
+  color: #7c3aed;
+}
+
+
+
+/* =========================================================
+   GRUPO DE OPCIONES DE SERVIDOR
+========================================================= */
+
+.grupo-servidores {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:
+    14px;
+}
+
+
+@media (max-width: 600px) {
+
+  .grupo-servidores {
+
+    grid-template-columns:
+      1fr;
+  }
+
+}
+
+
+.opcion-servidor {
+
+  align-items:
+    flex-start;
+}
+
+
+.opcion-servidor input[type="radio"] {
+
+  width:
+    19px;
+
+  height:
+    19px;
+
+  margin-top:
+    2px;
+
+  accent-color:
+    var(--azul);
+
+  cursor:
+    pointer;
+
+  flex-shrink:
+    0;
+}
+
+
+.opcion-servidor.activa {
+
+  border-color:
+    var(--azul);
+
+  background:
+    var(--azul-light);
+
+  box-shadow:
+    0 4px 12px rgba(110, 193, 228, 0.14);
+}
+
+
+.opcion-servidor .servidor-texto small {
+
+  line-height:
+    1.4;
+}
+
+
+/* =========================================================
+   CAMPO DE CANTIDAD DE TB (ALMACENAMIENTO)
+========================================================= */
+
+.campo-tb {
+
+  margin-top:
+    16px;
+
+  padding:
+    15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F8FAFB,
+      #F3F7F9
+    );
+
+  border:
+    1px solid #E3EAEE;
+
+  border-radius:
+    11px;
+}
+
+
+.campo-tb label {
+
+  display:
+    block;
+
+  margin-bottom:
+    8px;
+
+  color:
+    var(--gris);
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size:
+    11px;
+}
+
+
+.campo-tb .input-cantidad {
+
+  width:
+    100%;
+}
+
+
+.campo-tb .subtotal-modalidad {
+
+  margin-top:
+    14px;
+}
+/* =========================================================
+   CALCULADORA PACS
+   ESTILO LEES MEDIC
+   -----------------------------------------------------
+   Este archivo es ahora la ÚNICA fuente de verdad para
+   las variables de color (--azul, --azul-noche, --verde,
+   --gris, etc.). index.css ya no define su propio :root,
+   así que si el equipo de marca cambia un color, solo
+   hay que tocarlo aquí.
+========================================================= */
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+
+  /* -------------------------------------------------------
+     COLORES PRINCIPALES
+  ------------------------------------------------------- */
+
+  --azul: #6EC1E4;
+  --azul-dark: #4FA9CF;
+  --azul-light: #EAF7FC;
+
+  --azul-noche: #1C1F2C;
+  --azul-noche-2: #252A3A;
+  --azul-noche-3: #30384D;
+
+  /* -------------------------------------------------------
+     COLORES ELEMENTOR
+  ------------------------------------------------------- */
+
+  --gris: #54595F;
+  --gris-light: #7A8086;
+  --gris-suave: #929BA2;
+
+  --verde: #61CE70;
+  --verde-dark: #43B853;
+  --verde-light: #ECFAEE;
+
+  --amarillo: #F7DD05;
+  --amarillo-light: #FFFBE0;
+
+  /* -------------------------------------------------------
+     SUPERFICIES
+  ------------------------------------------------------- */
+
+  --blanco: #FFFFFF;
+
+  --fondo: #F4F8FA;
+  --fondo-2: #EDF4F7;
+
+  --gris-bg: #F7FAFB;
+
+  --borde: #DDE7EC;
+  --borde-light: #E8EEF1;
+
+  /* -------------------------------------------------------
+     SOMBRAS
+  ------------------------------------------------------- */
+
+  --sombra-suave:
+    0 5px 18px rgba(28, 31, 44, 0.055);
+
+  --sombra-card:
+    0 8px 25px rgba(28, 31, 44, 0.075);
+
+  --sombra-media:
+    0 12px 35px rgba(28, 31, 44, 0.10);
+
+  --sombra-fuerte:
+    0 18px 45px rgba(28, 31, 44, 0.14);
+}
+
+
+/* =========================================================
+   CALCULADORA
+========================================================= */
+
+.calculadora {
+  width: 100%;
+  max-width: 1250px;
+
+  margin: 0 auto;
+  padding: 35px 25px 60px;
+
+  background: transparent;
+
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   TIPOGRAFÍA
+========================================================= */
+
+.calculadora h1,
+.calculadora h2,
+.calculadora h3,
+.calculadora strong,
+.calculadora button {
+
+  font-family:
+    "Libre Franklin",
+    sans-serif;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.calculadora-header {
+
+  position: relative;
+
+  margin-bottom: 30px;
+
+  padding:
+    34px
+    38px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1C1F2C 0%,
+      #252A3A 55%,
+      #30384D 100%
+    );
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 14px 38px rgba(28, 31, 44, 0.17);
+}
+
+
+/* ---------------------------------------------------------
+   línea lateral
+--------------------------------------------------------- */
+
+.calculadora-header::before {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 5px;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #6EC1E4,
+      #61CE70
+    );
+}
+
+
+/* ---------------------------------------------------------
+   círculo decorativo
+--------------------------------------------------------- */
+
+.calculadora-header::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  right: -90px;
+  top: -110px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(110, 193, 228, 0.18),
+      rgba(110, 193, 228, 0)
+    );
+
+  border-radius: 50%;
+}
+
+
+/* ---------------------------------------------------------
+   título
+--------------------------------------------------------- */
+
+.calculadora-header h1 {
+
+  position: relative;
+  z-index: 2;
+
+  margin: 0 0 9px;
+
+  color: #FFFFFF;
+
+  font-size: 30px;
+  font-weight: 800;
+
+  line-height: 1.15;
+
+  letter-spacing: -0.6px;
+}
+
+
+/* ---------------------------------------------------------
+   descripción
+--------------------------------------------------------- */
+
+.calculadora-header p {
+
+  position: relative;
+  z-index: 2;
+
+  max-width: 700px;
+
+  margin: 0;
+
+  color: #C7D2DA;
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   CONTENIDO PRINCIPAL
+========================================================= */
+
+.contenido-calculadora {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    370px;
+
+  align-items: start;
+
+  gap: 28px;
+}
+
+
+/* =========================================================
+   COLUMNA MODALIDADES
+========================================================= */
+
+.modalidades {
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   SECCIONES
+========================================================= */
+
+.seccion {
+
+  margin-bottom: 22px;
+
+  padding: 26px;
+
+  background:
+    #FFFFFF;
+
+  border:
+    1px solid var(--borde);
+
+  border-radius: 17px;
+
+  box-shadow:
+    var(--sombra-suave);
+
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.seccion:hover {
+
+  box-shadow:
+    var(--sombra-card);
+}
+
+
+/* =========================================================
+   TÍTULO SECCIÓN
+========================================================= */
+
+.seccion h2 {
+
+  margin:
+    0 0 7px;
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    19px;
+
+  font-weight:
+    750;
+
+  letter-spacing:
+    -0.25px;
+}
+
+
+/* =========================================================
+   DESCRIPCIÓN
+========================================================= */
+
+.descripcion {
+
+  margin:
+    0 0 20px;
+
+  color:
+    var(--gris-light);
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size:
+    13px;
+
+  line-height:
+    1.6;
+}
+
+
+.descripcion strong {
+
+  color:
+    var(--azul-noche);
+
+  font-weight:
+    600;
+}
+
+
+/* =========================================================
+   INDICADOR MÍNIMO
+========================================================= */
+
+.indicador-minimo {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    20px;
+
+  margin-bottom:
+    20px;
+
+  padding:
+    15px 18px;
+
+  border-radius:
+    12px;
+
+  transition:
+    0.25s ease;
+}
+
+
+/* ---------------------------------------------------------
+   PENDIENTE
+--------------------------------------------------------- */
+
+.indicador-minimo.pendiente {
+
+  background:
+    linear-gradient(
+      135deg,
+      #FFFBE0,
+      #FFF9D5
+    );
+
+  border:
+    1px solid #EFE4A1;
+
+  box-shadow:
+    0 3px 10px rgba(247, 221, 5, 0.08);
+}
+
+
+/* ---------------------------------------------------------
+   CUMPLIDO
+--------------------------------------------------------- */
+
+.indicador-minimo.cumplido {
+
+  background:
+    linear-gradient(
+      135deg,
+      #ECFAEE,
+      #E5F7E9
+    );
+
+  border:
+    1px solid #CBE9D0;
+
+  box-shadow:
+    0 3px 10px rgba(97, 206, 112, 0.08);
+}
+
+
+/* =========================================================
+   TEXTO INDICADOR
+========================================================= */
+
+.indicador-texto {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    4px;
+}
+
+
+.indicador-texto span {
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    10px;
+}
+
+
+.indicador-texto strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    15px;
+
+  font-weight:
+    750;
+}
+
+
+/* =========================================================
+   MENSAJES
+========================================================= */
+
+.mensaje-pendiente,
+.mensaje-exito {
+
+  font-size:
+    11px;
+
+  font-weight:
+    650;
+
+  text-align:
+    right;
+}
+
+
+.mensaje-pendiente {
+
+  color:
+    #8A7900;
+}
+
+
+.mensaje-exito {
+
+  color:
+    var(--verde-dark);
+}
+
+
+/* =========================================================
+   LISTA MODALIDADES
+========================================================= */
+
+.lista-modalidades {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    14px;
+}
+
+
+/* =========================================================
+   TARJETA MODALIDAD
+========================================================= */
+
+.tarjeta-modalidad {
+
+  position:
+    relative;
+
+  padding:
+    20px;
+
+  background:
+    #FFFFFF;
+
+  border:
+    1px solid #E0E8EC;
+
+  border-radius:
+    14px;
+
+  box-shadow:
+    0 2px 7px rgba(28, 31, 44, 0.025);
+
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+
+.tarjeta-modalidad:hover {
+
+  transform:
+    translateY(-2px);
+
+  border-color:
+    #C7DFE9;
+
+  box-shadow:
+    0 9px 24px rgba(28, 31, 44, 0.075);
+}
+
+
+/* =========================================================
+   MODALIDAD AGREGADA
+========================================================= */
+
+.tarjeta-modalidad.agregada {
+
+  background:
+    linear-gradient(
+      180deg,
+      #FFFFFF 0%,
+      #F6FCFE 100%
+    );
+
+  border-color:
+    var(--azul);
+
+  box-shadow:
+    0 6px 22px rgba(110, 193, 228, 0.13);
+}
+
+
+/* =========================================================
+   INFORMACIÓN MODALIDAD
+========================================================= */
+
+.modalidad-info {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    20px;
+
+  margin-bottom:
+    20px;
+}
+
+
+.modalidad-info > div {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    12px;
+}
+
+
+/* =========================================================
+   CÓDIGO MODALIDAD
+========================================================= */
+
+.codigo-modalidad {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  width:
+    42px;
+
+  height:
+    34px;
+
+  flex-shrink:
+    0;
+
+  background:
+    var(--azul-light);
+
+  border:
+    1px solid #CDEAF6;
+
+  border-radius:
+    8px;
+
+  color:
+    #398DB1;
+
+  font-family:
+    "Libre Franklin",
+    sans-serif;
+
+  font-size:
+    10px;
+
+  font-weight:
+    800;
+}
+
+
+/* =========================================================
+   NOMBRE MODALIDAD
+========================================================= */
+
+.modalidad-info h3 {
+
+  margin:
+    0;
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    14px;
+
+  font-weight:
+    700;
+}
+
+
+/* =========================================================
+   PRECIO
+========================================================= */
+
+.precio {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    14px;
+
+  font-weight:
+    750;
+
+  white-space:
+    nowrap;
+}
+
+
+.precio span {
+
+  color:
+    var(--gris-light);
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size:
+    10px;
+
+  font-weight:
+    400;
+}
+
+
+/* =========================================================
+   CONTROL CANTIDAD
+========================================================= */
+
+.control-cantidad {
+
+  padding:
+    15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F8FAFB,
+      #F3F7F9
+    );
+
+  border:
+    1px solid #E3EAEE;
+
+  border-radius:
+    11px;
+}
+
+
+/* =========================================================
+   HEADER CANTIDAD
+========================================================= */
+
+.cantidad-header {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  margin-bottom:
+    13px;
+}
+
+
+.cantidad-header label {
+
+  color:
+    var(--gris);
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size:
+    11px;
+}
+
+
+.cantidad-header strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    16px;
+
+  font-weight:
+    800;
+}
+
+
+/* =========================================================
+   SLIDER
+========================================================= */
+
+.slider {
+  width: 100%;
+  height: 6px;
+
+  margin: 4px 0 5px;
+
+  appearance: none;
+
+  background: #1C1F2C;
+
+  border-radius: 10px;
+
+  outline: none;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   SLIDER CHROME
+========================================================= */
+.slider::-webkit-slider-thumb {
+  appearance: none;
+
+  width: 18px;
+  height: 18px;
+
+  background: #FFFFFF;
+
+  border: 4px solid #123B66;
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 2px 7px rgba(0, 0, 0, 0.25);
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+
+  border-color: #6EC1E4;
+}
+
+
+/* =========================================================
+   SLIDER FIREFOX
+========================================================= */
+.slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+
+  background: #FFFFFF;
+
+  border: 4px solid #123B66;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+}
+
+/* =========================================================
+   VALORES SLIDER
+========================================================= */
+
+.slider-valores {
+
+  display:
+    flex;
+
+  justify-content:
+    space-between;
+
+  margin-top:
+    6px;
+
+  color:
+    #98A2A9;
+
+  font-size:
+    9px;
+}
+
+
+/* =========================================================
+   INPUT CANTIDAD
+========================================================= */
+
+.input-cantidad-contenedor {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    15px;
+
+  margin-top:
+    14px;
+}
+
+
+.input-cantidad-contenedor label {
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    10px;
+}
+
+
+.input-cantidad {
+
+  width:
+    110px;
+
+  padding:
+    8px 10px;
+
+  background:
+    #FFFFFF;
+
+  border:
+    1px solid #D6E0E5;
+
+  border-radius:
+    7px;
+
+  color:
+    var(--azul-noche);
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size:
+    12px;
+
+  text-align:
+    right;
+
+  outline:
+    none;
+
+  transition:
+    0.2s ease;
+}
+
+
+.input-cantidad:focus {
+
+  border-color:
+    var(--azul);
+
+  box-shadow:
+    0 0 0 3px rgba(110, 193, 228, 0.16);
+}
+
+
+/* =========================================================
+   BOTÓN AÑADIR AL PLAN
+========================================================= */
+
+.boton-plan {
+
+  width:
+    100%;
+
+  margin-top:
+    14px;
+
+  padding:
+    11px 15px;
+
+  background:
+    #123B66;
+
+  border:
+    1px solid #CBE7F2;
+
+  border-radius:
+    8px;
+
+  color:
+     #FFFFFF;
+
+  font-family:
+    "Libre Franklin",
+    sans-serif;
+
+  font-size:
+    11px;
+
+  font-weight:
+    700;
+
+  cursor:
+    pointer;
+
+  transition:
+    all 0.22s ease;
+}
+
+
+.boton-plan:hover {
+
+  background:
+    var(--azul);
+
+  border-color:
+    var(--azul);
+
+  color:
+    #FFFFFF;
+
+  transform:
+    translateY(-1px);
+
+  box-shadow:
+    0 5px 13px rgba(110, 193, 228, 0.22);
+}
+
+
+/* =========================================================
+   BOTÓN AGREGADO
+========================================================= */
+
+.boton-plan.agregado {
+
+  background:
+    var(--verde-light);
+
+  border-color:
+    #C5E9CA;
+
+  color:
+    #3E9C4B;
+}
+
+
+.boton-plan.agregado:hover {
+
+  background:
+    var(--verde);
+
+  border-color:
+    var(--verde);
+
+  color:
+    #FFFFFF;
+
+  box-shadow:
+    0 5px 13px rgba(97, 206, 112, 0.22);
+}
+
+
+/* =========================================================
+   SUBTOTAL
+========================================================= */
+
+.subtotal-modalidad {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    15px;
+
+  margin-top:
+    12px;
+
+  padding-top:
+    12px;
+
+  border-top:
+    1px dashed #DCE4E9;
+}
+
+
+.subtotal-modalidad span {
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    10px;
+}
+
+
+.subtotal-modalidad strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    13px;
+
+  font-weight:
+    750;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   SERVIDOR
+========================================================= */
+
+.servidor-seccion {
+
+  margin-bottom:
+    22px;
+}
+
+
+.checkbox-servidor {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    14px;
+
+  padding:
+    15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F8FAFB,
+      #F2F6F8
+    );
+
+  border:
+    1px solid #E0E7EB;
+
+  border-radius:
+    10px;
+
+  cursor:
+    pointer;
+
+  transition:
+    0.22s ease;
+}
+
+
+.checkbox-servidor:hover {
+
+  border-color:
+    var(--azul);
+
+  background:
+    var(--azul-light);
+
+  box-shadow:
+    0 4px 12px rgba(110, 193, 228, 0.08);
+}
+
+
+.checkbox-servidor input {
+
+  width:
+    19px;
+
+  height:
+    19px;
+
+  accent-color:
+    var(--azul);
+
+  cursor:
+    pointer;
+}
+
+
+.servidor-texto {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    4px;
+}
+
+
+.servidor-texto strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    13px;
+}
+
+
+.servidor-texto small {
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    10px;
+}
+
+
+/* =========================================================
+   INSTALACIÓN
+========================================================= */
+
+.instalacion-info {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    20px;
+
+  padding:
+    15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F8FAFB,
+      #F2F6F8
+    );
+
+  border:
+    1px solid #E1E7EB;
+
+  border-radius:
+    10px;
+}
+
+
+.instalacion-info div {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    4px;
+}
+
+
+.instalacion-info strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    12px;
+}
+
+
+.instalacion-info p {
+
+  margin:
+    0;
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    10px;
+}
+
+
+.instalacion-info > strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    16px;
+
+  font-weight:
+    800;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   PANEL TU COTIZACIÓN
+========================================================= */
+
+.resumen {
+
+  position:
+    sticky;
+
+  top:
+    25px;
+
+  overflow:
+    hidden;
+
+  padding:
+    0;
+
+  background:
+    #FFFFFF;
+
+  border:
+    1px solid #D8E4E9;
+
+  border-radius:
+    18px;
+
+  box-shadow:
+    0 14px 38px rgba(28, 31, 44, 0.12);
+}
+
+
+/* =========================================================
+   HEADER RESUMEN
+========================================================= */
+
+.resumen h2 {
+
+  margin:
+    0;
+
+  padding:
+    20px 22px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1C1F2C 0%,
+      #30384D 100%
+    );
+
+  color:
+    #FFFFFF;
+
+  font-size:
+    18px;
+
+  font-weight:
+    750;
+
+  letter-spacing:
+    -0.2px;
+}
+
+
+/* =========================================================
+   RESULTADO PRINCIPAL
+========================================================= */
+
+.resultado-principal {
+
+  position:
+    relative;
+
+  margin:
+    18px;
+
+  padding:
+    22px;
+
+  overflow:
+    hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F0FAFD 0%,
+      #E3F4FA 100%
+    );
+
+  border:
+    1px solid #CEE9F3;
+
+  border-radius:
+    14px;
+
+  text-align:
+    center;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+
+/* =========================================================
+   DECORACIÓN RESULTADO
+========================================================= */
+
+.resultado-principal::after {
+
+  content:
+    "";
+
+  position:
+    absolute;
+
+  width:
+    120px;
+
+  height:
+    120px;
+
+  right:
+    -48px;
+
+  top:
+    -50px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(110,193,228,0.20),
+      rgba(110,193,228,0)
+    );
+
+  border-radius:
+    50%;
+}
+
+
+/* =========================================================
+   ETIQUETA RESULTADO
+========================================================= */
+
+.resultado-principal span {
+
+  position:
+    relative;
+
+  z-index:
+    1;
+
+  display:
+    block;
+
+  margin-bottom:
+    5px;
+
+  color:
+    #718895;
+
+  font-size:
+    11px;
+}
+
+
+/* =========================================================
+   PRECIO RESULTADO
+========================================================= */
+
+.resultado-principal strong {
+
+  position:
+    relative;
+
+  z-index:
+    1;
+
+  display:
+    block;
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    35px;
+
+  font-weight:
+    800;
+
+  line-height:
+    1.1;
+
+  letter-spacing:
+    -1px;
+}
+
+
+/* =========================================================
+   TEXTO RESULTADO
+========================================================= */
+
+.resultado-principal small {
+
+  position:
+    relative;
+
+  z-index:
+    1;
+
+  display:
+    block;
+
+  margin-top:
+    5px;
+
+  color:
+    #7D96A2;
+
+  font-size:
+    10px;
+}
+
+
+/* =========================================================
+   ESTADO MÍNIMO
+========================================================= */
+
+.estado-minimo {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    10px;
+
+  margin:
+    0 18px 16px;
+
+  padding:
+    11px 12px;
+
+  border-radius:
+    9px;
+}
+
+
+.estado-minimo span {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  flex-shrink:
+    0;
+
+  width:
+    24px;
+
+  height:
+    24px;
+
+  border-radius:
+    50%;
+
+  font-size:
+    12px;
+
+  font-weight:
+    800;
+}
+
+
+.estado-minimo p {
+
+  margin:
+    0;
+
+  font-size:
+    10.5px;
+
+  line-height:
+    1.4;
+}
+
+
+/* =========================================================
+   ESTADO OK
+========================================================= */
+
+.estado-ok {
+
+  background:
+    var(--verde-light);
+
+  border:
+    1px solid #D0EBD4;
+}
+
+
+.estado-ok span {
+
+  background:
+    var(--verde);
+
+  color:
+    #FFFFFF;
+
+  box-shadow:
+    0 2px 6px rgba(97, 206, 112, 0.25);
+}
+
+
+.estado-ok p {
+
+  color:
+    #398447;
+}
+
+
+/* =========================================================
+   ESTADO ERROR
+========================================================= */
+
+.estado-error {
+
+  background:
+    var(--amarillo-light);
+
+  border:
+    1px solid #EFE4A1;
+}
+
+
+.estado-error span {
+
+  background:
+    var(--amarillo);
+
+  color:
+    var(--azul-noche);
+}
+
+
+.estado-error p {
+
+  color:
+    #827400;
+}
+
+
+/* =========================================================
+   BLOQUES RESUMEN
+========================================================= */
+
+.resumen-bloque {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    1fr auto;
+
+  align-items:
+    center;
+
+  margin:
+    0 18px;
+
+  padding:
+    14px 2px;
+
+  border-top:
+    1px solid #EDF1F3;
+}
+
+
+.resumen-bloque > span {
+
+  color:
+    var(--gris);
+
+  font-size:
+    12px;
+
+  font-weight:
+    500;
+}
+
+
+.resumen-bloque > strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    15px;
+
+  font-weight:
+    750;
+}
+
+
+.resumen-bloque small {
+
+  grid-column:
+    1 / -1;
+
+  margin-top:
+    3px;
+
+  color:
+    #929BA2;
+
+  font-size:
+    9.5px;
+}
+
+
+/* =========================================================
+   TOTAL RESUMEN
+========================================================= */
+
+.resumen .total {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    15px;
+
+  margin:
+    16px 18px 18px;
+
+  padding:
+    17px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1C1F2C 0%,
+      #30384D 100%
+    );
+
+  border-radius:
+    11px;
+
+  box-shadow:
+    0 7px 18px rgba(28, 31, 44, 0.16);
+}
+
+
+.resumen .total span {
+
+  color:
+    #FFFFFF;
+
+  font-size:
+    12px;
+
+  font-weight:
+    650;
+}
+
+
+.resumen .total strong {
+
+  color:
+    var(--azul);
+
+  font-size:
+    21px;
+
+  font-weight:
+    800;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   BOTÓN VER DETALLES
+========================================================= */
+
+.boton-detalles {
+
+  width:
+    calc(100% - 36px);
+
+  margin:
+    0 18px 18px;
+
+  padding:
+    13px 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #123B66,
+      #1C1F2C
+    );
+
+  border:
+    none;
+
+  border-radius:
+    9px;
+
+  color:
+    #FFFFFF;
+
+  font-family:
+    "Libre Franklin",
+    sans-serif;
+
+  font-size:
+    11px;
+
+  font-weight:
+    700;
+
+  cursor:
+    pointer;
+
+  box-shadow:
+    0 5px 15px rgba(110, 193, 228, 0.24);
+
+  transition:
+    all 0.25s ease;
+}
+
+
+.boton-detalles:hover {
+
+  transform:
+    translateY(-2px);
+
+  background:
+    linear-gradient(
+      135deg,
+      #75C8E8 0%,
+      #4FA9CF 100%
+    );
+
+  box-shadow:
+    0 8px 22px rgba(110, 193, 228, 0.32);
+}
+
+
+/* =========================================================
+   DETALLE COMPLETO
+========================================================= */
+
+.detalle-cotizacion {
+
+  width:
+    100%;
+
+  max-width:
+    1200px;
+
+  margin:
+    45px auto 0;
+
+  scroll-margin-top:
+    25px;
+}
+
+
+/* =========================================================
+   HEADER DETALLE
+========================================================= */
+
+.detalle-header {
+
+  position:
+    relative;
+
+  margin-bottom:
+    20px;
+
+  padding-left:
+    15px;
+}
+
+
+/* =========================================================
+   LÍNEA DETALLE
+========================================================= */
+
+.detalle-header::before {
+
+  content:
+    "";
+
+  position:
+    absolute;
+
+  left:
+    0;
+
+  top:
+    2px;
+
+  width:
+    4px;
+
+  height:
+    54px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      var(--azul),
+      var(--verde)
+    );
+
+  border-radius:
+    5px;
+}
+
+
+/* =========================================================
+   ETIQUETA DETALLE
+========================================================= */
+
+.detalle-etiqueta {
+
+  display:
+    block;
+
+  margin-bottom:
+    5px;
+
+  color:
+    var(--azul-dark);
+
+  font-size:
+    10px;
+
+  font-weight:
+    800;
+
+  letter-spacing:
+    1.4px;
+}
+
+
+/* =========================================================
+   TÍTULO DETALLE
+========================================================= */
+
+.detalle-header h2 {
+
+  margin:
+    0;
+
+  color:
+   #FFFFFF;
+
+  font-size:
+    24px;
+
+  font-weight:
+    800;
+}
+
+
+/* =========================================================
+   TEXTO DETALLE
+========================================================= */
+
+.detalle-header p {
+
+  margin:
+    6px 0 0;
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    12px;
+}
+
+
+/* =========================================================
+   TARJETAS DETALLE
+========================================================= */
+
+.detalle-card {
+
+  margin-bottom:
+    18px;
+
+  padding:
+    0;
+
+  overflow:
+    hidden;
+
+  background:
+    #FFFFFF;
+
+  border:
+    1px solid #DDE5E9;
+
+  border-radius:
+    14px;
+
+  box-shadow:
+    var(--sombra-suave);
+
+  transition:
+    box-shadow 0.25s ease;
+}
+
+
+.detalle-card:hover {
+
+  box-shadow:
+    var(--sombra-card);
+}
+
+
+/* =========================================================
+   TÍTULO TARJETA DETALLE
+========================================================= */
+
+.detalle-card h3 {
+
+  margin:
+    0;
+
+  padding:
+    15px 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F8FAFB,
+      #F2F6F8
+    );
+
+  border-bottom:
+    1px solid #E4EBEE;
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    13px;
+
+  font-weight:
+    750;
+}
+
+
+/* =========================================================
+   MODALIDADES DETALLE
+========================================================= */
+
+.detalle-modalidades {
+
+  padding:
+    4px 20px;
+}
+
+
+.detalle-modalidad {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    20px;
+
+  padding:
+    15px 0;
+
+  border-bottom:
+    1px solid #EDF1F3;
+}
+
+
+.detalle-modalidad:last-child {
+
+  border-bottom:
+    none;
+}
+
+
+/* =========================================================
+   NOMBRE MODALIDAD DETALLE
+========================================================= */
+
+.detalle-modalidad-nombre {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    12px;
+}
+
+
+.detalle-modalidad-nombre > span {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  width:
+    40px;
+
+  height:
+    32px;
+
+  background:
+    var(--azul-light);
+
+  border:
+    1px solid #D1EAF4;
+
+  border-radius:
+    7px;
+
+  color:
+    #398DB1;
+
+  font-size:
+    10px;
+
+  font-weight:
+    800;
+}
+
+
+.detalle-modalidad-nombre div {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    3px;
+}
+
+
+.detalle-modalidad-nombre strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    13px;
+}
+
+
+.detalle-modalidad-nombre small {
+
+  color:
+    #89959D;
+
+  font-size:
+    10px;
+}
+
+
+.detalle-modalidad > strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    14px;
+
+  font-weight:
+    750;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   SIN MODALIDADES
+========================================================= */
+
+.sin-modalidades {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    12px;
+
+  margin:
+    16px 20px;
+
+  padding:
+    15px;
+
+  background:
+    #F8FAFB;
+
+  border:
+    1px dashed #D4DEE3;
+
+  border-radius:
+    9px;
+}
+
+
+.sin-modalidades span {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  width:
+    27px;
+
+  height:
+    27px;
+
+  border-radius:
+    50%;
+
+  background:
+    var(--azul-light);
+
+  color:
+    var(--azul-dark);
+
+  font-size:
+    16px;
+}
+
+
+.sin-modalidades p {
+
+  margin:
+    0;
+
+  color:
+    var(--gris-light);
+
+  font-size:
+    11px;
+}
+
+
+/* =========================================================
+   COSTOS
+========================================================= */
+
+.detalle-costo {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    20px;
+
+  margin:
+    0 20px;
+
+  padding:
+    14px 0;
+
+  border-bottom:
+    1px solid #EDF1F3;
+}
+
+
+.detalle-costo > div {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    3px;
+}
+
+
+.detalle-costo strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    12px;
+}
+
+
+.detalle-costo small {
+
+  color:
+    #89959D;
+
+  font-size:
+    10px;
+}
+
+
+.detalle-costo > strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    14px;
+
+  font-weight:
+    750;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   TOTAL OBLIGATORIO
+========================================================= */
+
+.detalle-obligatorio {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  margin:
+    14px 20px 18px;
+
+  padding:
+    13px 15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F3F8FA,
+      #EAF3F7
+    );
+
+  border:
+    1px solid #D8E6EC;
+
+  border-radius:
+    9px;
+}
+
+
+.detalle-obligatorio span {
+
+  color:
+    var(--gris);
+
+  font-size:
+    11px;
+
+  font-weight:
+    700;
+}
+
+
+.detalle-obligatorio strong {
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    16px;
+
+  font-weight:
+    800;
+}
+
+
+/* =========================================================
+   TOTAL FINAL
+========================================================= */
+
+.detalle-total {
+
+  position:
+    relative;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    25px;
+
+  overflow:
+    hidden;
+
+  padding:
+    22px 24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1C1F2C 0%,
+      #252A3A 55%,
+      #30384D 100%
+    );
+
+  border-radius:
+    14px;
+
+  box-shadow:
+    0 10px 27px rgba(28, 31, 44, 0.18);
+}
+
+
+/* =========================================================
+   DECORACIÓN TOTAL
+========================================================= */
+
+.detalle-total::after {
+
+  content:
+    "";
+
+  position:
+    absolute;
+
+  right:
+    -50px;
+
+  top:
+    -60px;
+
+  width:
+    160px;
+
+  height:
+    160px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(110,193,228,0.14),
+      rgba(110,193,228,0)
+    );
+
+  border-radius:
+    50%;
+}
+
+
+/* =========================================================
+   INFORMACIÓN TOTAL
+========================================================= */
+
+.detalle-total div {
+
+  position:
+    relative;
+
+  z-index:
+    1;
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    4px;
+}
+
+
+.detalle-total span {
+
+  color:
+    #FFFFFF;
+
+  font-size:
+    14px;
+
+  font-weight:
+    650;
+}
+
+
+.detalle-total small {
+
+  color:
+    #AEBCC5;
+
+  font-size:
+    10px;
+}
+
+
+.detalle-total > strong {
+
+  position:
+    relative;
+
+  z-index:
+    1;
+
+  color:
+    var(--azul);
+
+  font-size:
+    25px;
+
+  font-weight:
+    800;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+  .contenido-calculadora {
+
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .resumen {
+
+    position:
+      relative;
+
+    top:
+      auto;
+
+    margin-top:
+      5px;
+  }
+
+
+  .detalle-cotizacion {
+
+    margin-top:
+      30px;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MÓVIL
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .calculadora {
+
+    padding:
+      20px
+      14px
+      45px;
+  }
+
+
+  /* -------------------------------------------------------
+     HEADER
+  ------------------------------------------------------- */
+
+  .calculadora-header {
+
+    padding:
+      26px
+      22px;
+
+    border-radius:
+      15px;
+  }
+
+
+  .calculadora-header h1 {
+
+    font-size:
+      25px;
+  }
+
+
+  .calculadora-header p {
+
+    font-size:
+      12px;
+  }
+
+
+  /* -------------------------------------------------------
+     SECCIONES
+  ------------------------------------------------------- */
+
+  .seccion {
+
+    padding:
+      18px;
+
+    border-radius:
+      13px;
+  }
+
+
+  .seccion h2 {
+
+    font-size:
+      17px;
+  }
+
+
+  /* -------------------------------------------------------
+     MÍNIMO
+  ------------------------------------------------------- */
+
+  .indicador-minimo {
+
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+    gap:
+      8px;
+  }
+
+
+  .mensaje-pendiente,
+  .mensaje-exito {
+
+    text-align:
+      left;
+  }
+
+
+  /* -------------------------------------------------------
+     TARJETA MODALIDAD
+  ------------------------------------------------------- */
+
+  .tarjeta-modalidad {
+
+    padding:
+      16px;
+  }
+
+
+  .modalidad-info {
+
+    align-items:
+      flex-start;
+  }
+
+
+  .modalidad-info > div {
+
+    align-items:
+      flex-start;
+  }
+
+
+  .precio {
+
+    font-size:
+      12px;
+  }
+
+
+  .precio span {
+
+    display:
+      none;
+  }
+
+
+  /* -------------------------------------------------------
+     INPUT
+  ------------------------------------------------------- */
+
+  .input-cantidad-contenedor {
+
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+  }
+
+
+  .input-cantidad {
+
+    width:
+      100%;
+  }
+
+
+  /* -------------------------------------------------------
+     RESUMEN
+  ------------------------------------------------------- */
+
+  .resumen {
+
+    border-radius:
+      14px;
+  }
+
+
+  .resumen h2 {
+
+    padding:
+      17px 18px;
+
+    font-size:
+      16px;
+  }
+
+
+  .resultado-principal {
+
+    margin:
+      15px;
+
+    padding:
+      18px;
+  }
+
+
+  .resultado-principal strong {
+
+    font-size:
+      30px;
+  }
+
+
+  .estado-minimo {
+
+    margin:
+      0 15px 14px;
+  }
+
+
+  .resumen-bloque {
+
+    margin:
+      0 15px;
+  }
+
+
+  .resumen .total {
+
+    margin:
+      14px 15px 15px;
+
+    padding:
+      14px;
+  }
+
+
+  .resumen .boton-detalles {
+
+    width:
+      calc(100% - 30px);
+
+    margin:
+      0 15px 15px;
+  }
+
+
+  /* -------------------------------------------------------
+     DETALLE
+  ------------------------------------------------------- */
+
+  .detalle-cotizacion {
+
+    margin-top:
+      25px;
+  }
+
+
+  .detalle-header h2 {
+
+    font-size:
+      21px;
+  }
+
+
+  .detalle-card h3 {
+
+    padding:
+      14px 16px;
+  }
+
+
+  .detalle-modalidades {
+
+    padding:
+      3px 16px;
+  }
+
+
+  .detalle-modalidad {
+
+    align-items:
+      flex-start;
+
+    padding:
+      13px 0;
+  }
+
+
+  .detalle-modalidad-nombre {
+
+    align-items:
+      flex-start;
+  }
+
+
+  .detalle-costo {
+
+    align-items:
+      flex-start;
+
+    margin:
+      0 16px;
+  }
+
+
+  .detalle-obligatorio {
+
+    margin:
+      13px 16px 16px;
+  }
+
+
+  .detalle-total {
+
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+    padding:
+      20px;
+  }
+
+
+  .detalle-total > strong {
+
+    font-size:
+      23px;
+  }
+
+}
+
+
+/* =========================================================
+   CHECKBOX DE MODALIDAD
+   (nuevo: reemplaza al botón "Añadir al plan")
+========================================================= */
+
+.checkbox-modalidad {
+
+  width:
+    19px;
+
+  height:
+    19px;
+
+  accent-color:
+    var(--azul);
+
+  cursor:
+    pointer;
+}
+
+
+.modalidad-info > div {
+
+  gap:
+    10px;
+}
+
+
+/* =========================================================
+   BADGE DE TRAMO DE DESCUENTO
+========================================================= */
+
+/* ======================================================
+   BADGE DEL TRAMO
+====================================================== */
+
+.calculadora .badge-tramo {
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  margin-top: 14px;
+
+  padding: 9px 12px;
+
+  border-radius: 8px;
+
+  text-align: center;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+
+}
+
+
+/* 200 - 499 */
+
+.calculadora .badge-tramo.tramo-1 {
+
+  background: #EAF7FC;
+
+  border: 1px solid #C9EBF7;
+
+  color: #3B9FC3;
+
+  font-size: 16px;
+
+}
+
+
+/* 500 - 999 */
+
+.calculadora .badge-tramo.tramo-2 {
+
+  background: #EDF2FF;
+
+  border: 1px solid #D4DEFD;
+
+  color: #2856E8;
+
+  font-size: 16px;
+
+}
+
+
+/* 1,000 - 2,499 */
+
+.calculadora .badge-tramo.tramo-3 {
+
+  background: #EAF9ED;
+
+  border: 1px solid #C9EDCF;
+
+  color: #3F9D4C;
+
+  font-size: 16px;
+
+  transform: scale(1.01);
+
+}
+
+
+/* 2,500 - 5,000 */
+
+.calculadora .badge-tramo.tramo-4 {
+
+  background: #FFFBE5;
+
+  border: 1px solid #F0E69A;
+
+  color: #A38B00;
+
+  font-size: 16px;
+
+  transform: scale(1.01);
+
+}
+
+
+/* =========================================================
+   GRUPO DE OPCIONES DE SERVIDOR
+========================================================= */
+
+.grupo-servidores {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:
+    14px;
+}
+
+
+@media (max-width: 600px) {
+
+  .grupo-servidores {
+
+    grid-template-columns:
+      1fr;
+  }
+
+}
+
+
+.opcion-servidor {
+
+  align-items:
+    flex-start;
+}
+
+
+.opcion-servidor input[type="radio"] {
+
+  width:
+    19px;
+
+  height:
+    19px;
+
+  margin-top:
+    2px;
+
+  accent-color:
+    var(--azul);
+
+  cursor:
+    pointer;
+
+  flex-shrink:
+    0;
+}
+
+
+.opcion-servidor.activa {
+
+  border-color:
+    var(--azul);
+
+  background:
+    var(--azul-light);
+
+  box-shadow:
+    0 4px 12px rgba(110, 193, 228, 0.14);
+}
+
+
+.opcion-servidor .servidor-texto small {
+
+  line-height:
+    1.4;
+}
+
+
+/* =========================================================
+   CAMPO DE CANTIDAD DE TB (ALMACENAMIENTO)
+========================================================= */
+
+.campo-tb {
+
+  margin-top:
+    16px;
+
+  padding:
+    15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F8FAFB,
+      #F3F7F9
+    );
+
+  border:
+    1px solid #E3EAEE;
+
+  border-radius:
+    11px;
+}
+
+
+.campo-tb label {
+
+  display:
+    block;
+
+  margin-bottom:
+    8px;
+
+  color:
+    var(--gris);
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size:
+    11px;
+}
+
+
+.campo-tb .input-cantidad {
+
+  width:
+    100%;
+}
+
+
+.campo-tb .subtotal-modalidad {
+
+  margin-top:
+    14px;
+}
+/* =========================================================
+   CÓDIGO DE DESCUENTO
+========================================================= */
+
+.codigo-descuento {
+
+  margin:
+    16px 18px;
+
+  padding:
+    14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F8FAFB,
+      #F2F6F8
+    );
+
+  border:
+    1px solid #E1E8EC;
+
+  border-radius:
+    10px;
+}
+
+
+/* =========================================================
+   ETIQUETA DESCUENTO
+========================================================= */
+
+.codigo-descuento label {
+
+  display:
+    block;
+
+  margin-bottom:
+    7px;
+
+  color:
+    var(--azul-noche);
+
+  font-size:
+    11px;
+
+  font-weight:
+    700;
+}
+
+
+/* =========================================================
+   FILA INPUT + BOTÓN
+========================================================= */
+
+.codigo-descuento-fila {
+
+  display:
+    flex;
+
+  align-items:
+    stretch;
+
+  gap:
+    8px;
+}
+
+
+/* =========================================================
+   INPUT DESCUENTO
+========================================================= */
+
+.codigo-descuento-fila input {
+
+  min-width:
+    0;
+
+  flex:
+    1;
+
+  padding:
+    9px 10px;
+
+  background:
+    #FFFFFF;
+
+  border:
+    1px solid #D6E0E5;
+
+  border-radius:
+    7px;
+
+  color:
+    var(--azul-noche);
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size:
+    11px;
+
+  outline:
+    none;
+
+  text-transform:
+    uppercase;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.codigo-descuento-fila input::placeholder {
+
+  color:
+    #A0A9AF;
+
+  text-transform:
+    none;
+}
+
+
+.codigo-descuento-fila input:focus {
+
+  border-color:
+    var(--azul);
+
+  box-shadow:
+    0 0 0 3px rgba(110, 193, 228, 0.14);
+}
+
+
+/* =========================================================
+   BOTÓN APLICAR
+========================================================= */
+
+.codigo-descuento-fila button {
+
+  padding:
+    9px 14px;
+
+  background:
+    #123B66;
+
+  border:
+    1px solid #123B66;
+
+  border-radius:
+    7px;
+
+  color:
+    #FFFFFF;
+
+  font-family:
+    "Libre Franklin",
+    sans-serif;
+
+  font-size:
+    10px;
+
+  font-weight:
+    700;
+
+  cursor:
+    pointer;
+
+  white-space:
+    nowrap;
+
+  transition:
+    all 0.22s ease;
+}
+
+
+.codigo-descuento-fila button:hover {
+
+  background:
+    var(--azul);
+
+  border-color:
+    var(--azul);
+
+  transform:
+    translateY(-1px);
+
+  box-shadow:
+    0 4px 10px rgba(110, 193, 228, 0.22);
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.descuento-error {
+
+  display:
+    block;
+
+  margin-top:
+    7px;
+
+  color:
+    #C0392B;
+
+  font-family:
+    "Roboto",
+    sans-serif;
+
+  font-size:
+    10px;
+
+  line-height:
+    1.4;
+}
+
+
+/* =========================================================
+   AVISO DESCUENTO
+========================================================= */
+
+.descuento-aviso {
+
+  display:
+    block;
+
+  margin:
+    0 18px 12px;
+
+  padding:
+    9px 11px;
+
+  background:
+    var(--amarillo-light);
+
+  border:
+    1px solid #EFE4A1;
+
+  border-radius:
+    8px;
+
+  color:
+    #827400;
+
+  font-size:
+    10px;
+
+  line-height:
+    1.4;
+}
+
+
+/* =========================================================
+   DESCUENTO APLICADO
+========================================================= */
+
+.descuento-aplicado {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    15px;
+
+  margin:
+    16px 18px;
+
+  padding:
+    12px 14px;
+
+  background:
+    var(--verde-light);
+
+  border:
+    1px solid #CBE9D0;
+
+  border-radius:
+    10px;
+
+  box-shadow:
+    0 3px 10px rgba(97, 206, 112, 0.07);
+}
+
+
+/* =========================================================
+   INFORMACIÓN DEL DESCUENTO APLICADO
+========================================================= */
+
+.descuento-aplicado > div {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    4px;
+
+  min-width:
+    0;
+}
+
+
+.descuento-aplicado strong {
+
+  color:
+    #398447;
+
+  font-size:
+    11px;
+
+  font-weight:
+    750;
+}
+
+
+.descuento-aplicado small {
+
+  color:
+    #5F8067;
+
+  font-size:
+    9.5px;
+
+  line-height:
+    1.4;
+}
+
+
+/* =========================================================
+   BOTÓN QUITAR
+========================================================= */
+
+.descuento-quitar {
+
+  flex-shrink:
+    0;
+
+  padding:
+    7px 10px;
+
+  background:
+    #FFFFFF;
+
+  border:
+    1px solid #BFDCC5;
+
+  border-radius:
+    6px;
+
+  color:
+    #398447;
+
+  font-family:
+    "Libre Franklin",
+    sans-serif;
+
+  font-size:
+    9px;
+
+  font-weight:
+    700;
+
+  cursor:
+    pointer;
+
+  transition:
+    all 0.2s ease;
+}
+
+
+.descuento-quitar:hover {
+
+  background:
+    var(--verde);
+
+  border-color:
+    var(--verde);
+
+  color:
+    #FFFFFF;
+
+  box-shadow:
+    0 3px 8px rgba(97, 206, 112, 0.20);
+}
+
+
+/* =========================================================
+   DESCUENTO MOSTRADO EN RESUMEN
+========================================================= */
+
+.resumen-descuento strong {
+
+  color:
+    #398447;
+}
+
+
+/* =========================================================
+   RESPONSIVE - DESCUENTO
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .codigo-descuento {
+
+    margin:
+      14px 15px;
+
+    padding:
+      13px;
+  }
+
+
+  .codigo-descuento-fila {
+
+    gap:
+      6px;
+  }
+
+
+  .codigo-descuento-fila button {
+
+    padding:
+      9px 11px;
+  }
+
+
+  .descuento-aplicado {
+
+    align-items:
+      flex-start;
+
+    margin:
+      14px 15px;
+
+    padding:
+      11px 12px;
+  }
+  
+  
+
+}

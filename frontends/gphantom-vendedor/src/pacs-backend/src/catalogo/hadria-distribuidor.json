@@ -1,0 +1,103 @@
+{
+  "productos": [
+    {
+      "id": "petscan",
+      "categoria": "token",
+      "nombre": "PET Scan",
+      "codigo": "PET",
+      "precios": [
+        1.65,
+        1.5,
+        1.35,
+        1.2
+      ]
+    },
+    {
+      "id": "mr",
+      "categoria": "token",
+      "nombre": "Resonancias Magnéticas",
+      "codigo": "MR",
+      "precios": [
+        1.25,
+        1.15,
+        1.05,
+        0.95
+      ]
+    },
+    {
+      "id": "tc",
+      "categoria": "token",
+      "nombre": "Tomografías Computarizadas",
+      "codigo": "TC",
+      "precios": [
+        1.1,
+        1.05,
+        0.95,
+        0.85
+      ]
+    },
+    {
+      "id": "mg",
+      "categoria": "token",
+      "nombre": "Mamografías",
+      "codigo": "MG",
+      "precios": [
+        1.05,
+        0.95,
+        0.85,
+        0.75
+      ]
+    },
+    {
+      "id": "eco",
+      "categoria": "token",
+      "nombre": "Ecografías",
+      "codigo": "ECO",
+      "precios": [
+        0.55,
+        0.45,
+        0.35,
+        0.25
+      ]
+    },
+    {
+      "id": "rx",
+      "categoria": "token",
+      "nombre": "Rayos X",
+      "codigo": "RX",
+      "precios": [
+        0.55,
+        0.45,
+        0.35,
+        0.25
+      ]
+    },
+    {
+      "id": "basico",
+      "categoria": "paquete",
+      "nombre": "Paquete Básico",
+      "usuarios": 1,
+      "mensual": 2388
+    },
+    {
+      "id": "intermedio",
+      "categoria": "paquete",
+      "nombre": "Paquete Intermedio",
+      "usuarios": 2,
+      "mensual": 3432
+    },
+    {
+      "id": "avanzado",
+      "categoria": "paquete",
+      "nombre": "Paquete Avanzado",
+      "usuarios": 4,
+      "mensual": 4608
+    }
+  ],
+  "cupones": {
+    "CUPON10": 10,
+    "CUPON20": 20,
+    "CUPON30": 30
+  },
+  "descuentoDefecto": 0
+}

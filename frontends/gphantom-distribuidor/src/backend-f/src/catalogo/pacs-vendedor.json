@@ -1,0 +1,104 @@
+{
+  "productos": [
+    {
+      "id": "pet",
+      "categoria": "token",
+      "nombre": "PET/CT",
+      "codigo": "PET",
+      "precios": [
+        3.33,
+        2.96,
+        2.59,
+        2.22
+      ]
+    },
+    {
+      "id": "mn",
+      "categoria": "token",
+      "nombre": "Medicina Nuclear",
+      "codigo": "MN",
+      "precios": [
+        2.9,
+        2.55,
+        2.25,
+        1.95
+      ]
+    },
+    {
+      "id": "rm",
+      "categoria": "token",
+      "nombre": "Resonancia Magnética",
+      "codigo": "RM",
+      "precios": [
+        2.7,
+        2.4,
+        2.1,
+        1.8
+      ]
+    },
+    {
+      "id": "tc",
+      "categoria": "token",
+      "nombre": "Tomografía Computarizada",
+      "codigo": "TC",
+      "precios": [
+        2.25,
+        2,
+        1.75,
+        1.5
+      ]
+    },
+    {
+      "id": "mg",
+      "categoria": "token",
+      "nombre": "Mamografía",
+      "codigo": "MG",
+      "precios": [
+        2.2,
+        2,
+        1.8,
+        1.6
+      ]
+    },
+    {
+      "id": "eco",
+      "categoria": "token",
+      "nombre": "Ecografía",
+      "codigo": "ECO",
+      "precios": [
+        1.12,
+        1,
+        0.87,
+        0.74
+      ]
+    },
+    {
+      "id": "rx",
+      "categoria": "token",
+      "nombre": "Rayos X",
+      "codigo": "RX",
+      "precios": [
+        0.9,
+        0.8,
+        0.7,
+        0.6
+      ]
+    },
+    {
+      "id": "otros",
+      "categoria": "token",
+      "nombre": "Otros",
+      "codigo": "OTR",
+      "precios": [
+        0.85,
+        0.76,
+        0.66,
+        0.56
+      ]
+    }
+  ],
+  "cupones": {
+    "CUPON15": 15
+  },
+  "descuentoDefecto": 15
+}

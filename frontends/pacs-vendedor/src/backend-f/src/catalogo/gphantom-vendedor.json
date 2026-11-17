@@ -1,0 +1,180 @@
+{
+  "productos": [
+    {
+      "id": "gphantom-breast",
+      "categoria": "modelo",
+      "nombre": "Gphantom Breast",
+      "precio": 270,
+      "envio": 166
+    },
+    {
+      "id": "gphantom-anesthesia",
+      "categoria": "modelo",
+      "nombre": "Gphantom Anesthesia",
+      "precio": 270,
+      "envio": 166
+    },
+    {
+      "id": "gphantom-anesthesia-rl",
+      "categoria": "modelo",
+      "nombre": "Gphantom Anesthesia RL",
+      "precio": 270,
+      "envio": 166
+    },
+    {
+      "id": "gphantom-nav",
+      "categoria": "modelo",
+      "nombre": "Gphantom NAV",
+      "precio": 270,
+      "envio": 166
+    },
+    {
+      "id": "gphantom-thyroid",
+      "categoria": "modelo",
+      "nombre": "Gphantom Thyroid",
+      "precio": 270,
+      "envio": 166
+    },
+    {
+      "id": "gphantom-5-vessels-profound",
+      "categoria": "modelo",
+      "nombre": "Gphantom 5 Vessels Profound",
+      "precio": 270,
+      "envio": 166
+    },
+    {
+      "id": "gphantom-5-vessels-superficial",
+      "categoria": "modelo",
+      "nombre": "Gphantom 5 Vessels Superficial",
+      "precio": 270,
+      "envio": 166
+    },
+    {
+      "id": "gphantom-newborns-arm",
+      "categoria": "modelo",
+      "nombre": "Gphantom Newborns Arm",
+      "precio": 290,
+      "envio": 166
+    },
+    {
+      "id": "gphantom-kidney",
+      "categoria": "modelo",
+      "nombre": "Gphantom Kidney",
+      "precio": 2500,
+      "envio": 467
+    },
+    {
+      "id": "gphantom-face-fb",
+      "categoria": "modelo",
+      "nombre": "Gphantom Face FB",
+      "precio": 500,
+      "envio": 229
+    },
+    {
+      "id": "gphantom-knee",
+      "categoria": "modelo",
+      "nombre": "Gphantom Knee",
+      "precio": 2000,
+      "envio": 467
+    },
+    {
+      "id": "gphantom-hip",
+      "categoria": "modelo",
+      "nombre": "Gphantom HIP",
+      "precio": 2500,
+      "envio": 229
+    },
+    {
+      "id": "gphantom-hof",
+      "categoria": "modelo",
+      "nombre": "Gphantom HOF",
+      "precio": 270,
+      "envio": 166
+    },
+    {
+      "id": "gphantom-lumbar",
+      "categoria": "modelo",
+      "nombre": "Gphantom Lumbar",
+      "precio": 2000,
+      "envio": 467
+    },
+    {
+      "id": "gphantom-face-middle-third",
+      "categoria": "modelo",
+      "nombre": "Gphantom Face - Middle Third",
+      "precio": 360,
+      "envio": 166
+    },
+    {
+      "id": "gphantom-d2",
+      "categoria": "modelo",
+      "nombre": "Gphantom D2",
+      "precio": 900,
+      "envio": 467
+    },
+    {
+      "id": "gphantom-face-atm",
+      "categoria": "modelo",
+      "nombre": "Gphantom Face ATM",
+      "precio": 350,
+      "envio": 229
+    },
+    {
+      "id": "gphantom-ugraft-anatomical",
+      "categoria": "modelo",
+      "nombre": "Gphantom UGRAFT (anatomical)",
+      "precio": 350,
+      "envio": 229
+    },
+    {
+      "id": "gphantom-ugraft",
+      "categoria": "modelo",
+      "nombre": "Gphantom UGRAFT",
+      "precio": 270,
+      "envio": 229
+    },
+    {
+      "id": "gphantom-central-venous-access",
+      "categoria": "modelo",
+      "nombre": "Gphantom Central Venous Access",
+      "precio": 1000,
+      "envio": 229
+    },
+    {
+      "id": "my-first-gphantom",
+      "categoria": "modelo",
+      "nombre": "My first Gphantom",
+      "precio": 220,
+      "envio": 166
+    },
+    {
+      "id": "gphantom-eye-unit",
+      "categoria": "modelo",
+      "nombre": "Gphantom Eye (unit)",
+      "precio": 240,
+      "envio": 229
+    },
+    {
+      "id": "gphantom-vesical",
+      "categoria": "modelo",
+      "nombre": "Gphantom Vesical",
+      "precio": 900,
+      "envio": 166
+    },
+    {
+      "id": "gphantom-biopsy",
+      "categoria": "modelo",
+      "nombre": "Gphantom Biopsy",
+      "precio": 270,
+      "envio": 166
+    },
+    {
+      "id": "gphantom-mode-b",
+      "categoria": "modelo",
+      "nombre": "Gphantom Mode B",
+      "precio": 2000,
+      "envio": 467
+    }
+  ],
+  "igvPct": 18
+}

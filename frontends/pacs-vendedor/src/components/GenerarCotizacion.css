@@ -1,0 +1,125 @@
+/* Estilos propios de "Generar cotización / Pagar ahora" (no dependen de la calculadora) */
+
+.cot-seccion {
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1c1f2c;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.cot-pagina {
+  max-width: 560px;
+  margin: 40px auto;
+}
+
+.cot-seccion h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.cot-descripcion {
+  margin: 0 0 14px;
+  color: #5a6069;
+  font-size: 14px;
+}
+
+.cot-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.cot-campos label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cot-campos input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #1c1f2c;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.cot-boton {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #1c1f2c;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cot-boton:hover { background: #34394b; }
+.cot-boton:disabled { opacity: 0.6; cursor: wait; }
+
+.cot-error {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #f1b4b4;
+  border-radius: 8px;
+  background: #fdecec;
+  color: #9b1c1c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cot-resultado {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid #b7e1c1;
+  border-radius: 12px;
+  background: #effaf2;
+}
+
+.cot-resultado h3 { margin: 0 0 10px; color: #166534; }
+.cot-resultado p,
+.cot-seccion p { margin: 4px 0; }
+
+.cot-lineas {
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #cfe9d6;
+}
+
+.cot-lineas li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #cfe9d6;
+  font-size: 14px;
+}
+
+.cot-total { font-size: 18px; }
+.cot-nota { color: #5a6069; font-size: 14px; }
+
+.cot-pagar {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #009ee3;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cot-pagar:hover { background: #0086c3; }
